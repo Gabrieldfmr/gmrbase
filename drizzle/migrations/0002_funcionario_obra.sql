@@ -1,0 +1,2 @@
+ALTER TABLE public.funcionarios ADD COLUMN obra_id uuid REFERENCES public.obras(id) ON DELETE SET NULL;
+UPDATE public.funcionarios f SET obra_id = (SELECT p.obra_id FROM public.pagamentos p WHERE p.funcionario_id = f.id ORDER BY p.created_at DESC LIMIT 1);
